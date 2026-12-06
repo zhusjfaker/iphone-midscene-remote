@@ -1,0 +1,6 @@
+interface:
+  display_name: "iPhone Midscene 控制终端"
+  short_description: "Configure, run, package, and diagnose the Mac control terminal"
+  default_prompt: "Use $iphone-midscene-control to configure and run the Mac iPhone control terminal."
+policy:
+  allow_implicit_invocation: true

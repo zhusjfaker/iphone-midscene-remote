@@ -1,0 +1,6 @@
+interface:
+  display_name: "iPhone WDA 驱动安装"
+  short_description: "Install, sign, verify, and diagnose the iPhone WDA driver"
+  default_prompt: "Use $iphone-wda-setup to install and verify the iPhone WDA driver for this project."
+policy:
+  allow_implicit_invocation: true

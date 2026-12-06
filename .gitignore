@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+midscene_run/
+.runtime/
+*.log
+.DS_Store
+

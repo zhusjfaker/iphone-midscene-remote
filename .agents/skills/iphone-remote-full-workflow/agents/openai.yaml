@@ -1,0 +1,6 @@
+interface:
+  display_name: "iPhone 远程控制完整流程"
+  short_description: "Coordinate WDA setup and the complete Mac control workflow"
+  default_prompt: "Use $iphone-remote-full-workflow to complete the full iPhone remote-control setup and verification."
+policy:
+  allow_implicit_invocation: true

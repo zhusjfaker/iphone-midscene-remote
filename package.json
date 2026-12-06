@@ -1,0 +1,65 @@
+{
+  "name": "iphone-midscene-remote",
+  "productName": "iPhone Midscene Manager",
+  "main": "electron/main.cjs",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm --workspace server run dev",
+    "build": "npm --workspace server run build",
+    "prestart": "npm run build",
+    "start": "npm --workspace server run start",
+    "dev:stack": "zsh scripts/start-stack.sh dev",
+    "electron:dev": "npm run build && electron .",
+    "electron:pack": "npm run build && electron-builder --mac dir",
+    "electron:pack:fast": "npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dir && codesign --deep --force --sign - \"dist/mac-arm64/iPhone Midscene Manager.app\"",
+    "electron:dist": "npm run build && electron-builder --mac dmg zip",
+    "server:dev": "npm --workspace server run dev",
+    "server:start": "npm --workspace server run start",
+    "check": "npm --workspace server run check",
+    "wda:setup": "zsh ios-driver/scripts/appium-driver.sh setup",
+    "wda:install-driver": "zsh ios-driver/scripts/appium-driver.sh setup",
+    "wda:brand": "zsh ios-driver/scripts/apply-branding.sh",
+    "wda:open": "zsh ios-driver/scripts/appium-driver.sh open",
+    "wda:start": "zsh ios-driver/scripts/start-wda.sh",
+    "wda:stop": "zsh ios-driver/scripts/stop-wda.sh"
+  },
+  "devDependencies": {
+    "appium": "3.9.1",
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.jaysonzsj.iphone-midscene-manager",
+    "productName": "iPhone Midscene Manager",
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "server/dist/**/*",
+      "server/public/**/*",
+      "server/package.json",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      { "from": "ios-driver", "to": "iphone-midscene-remote/ios-driver" },
+      { "from": ".env.example", "to": "iphone-midscene-remote/.env.example" }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "electron/icon.icns",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "用于连接同一局域网中的 iPhone WebDriverAgent，以执行设备自动化控制。"
+      },
+      "target": ["dmg", "zip"]
+    }
+  },
+  "dependencies": {
+    "@midscene/ios": "1.19.0",
+    "dotenv": "18.0.10",
+    "express": "5.3.0"
+  }
+}
